@@ -1,0 +1,14 @@
+{
+  "name": "david-reich-contact",
+  "main": "worker/contact.mjs",
+  "compatibility_date": "2026-11-11",
+  "workers_dev": false,
+  "preview_urls": false,
+  // No route is attached by default. Confirm Email Sending readiness and the verified
+  // destination below, then attach an exact-path Worker route in the approved cutover.
+  "send_email": [{ "name": "CONTACT_EMAIL", "destination_address": "verified-inbox@example.test" }],
+  "vars": {
+    "CONTACT_FROM": "website@davidreich.me",
+    "CONTACT_TO": "verified-inbox@example.test"
+  }
+}

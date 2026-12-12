@@ -2,3 +2,7 @@
 node_modules
 .vercel
 .env*
+
+# Private Cloudflare Worker target settings
+wrangler.contact.local.jsonc
+.wrangler/

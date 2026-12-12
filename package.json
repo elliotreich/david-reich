@@ -6,7 +6,8 @@
   "description": "David M. Reich – construction and real estate portfolio",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "dev": "npm run build && npx serve public"
+    "dev": "npm run build && npx serve public",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=18"

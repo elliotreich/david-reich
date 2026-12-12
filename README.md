@@ -17,3 +17,34 @@ The page is complete without images. When an original photograph of Gramercy Pla
 ## Editorial maintenance
 
 Keep project responsibilities precise. Check employment titles and dates with David before adding them. Avoid advertising for jobs or implying availability. Keep the public site independent of search tools, archived contacts and employer systems.
+
+## Cloudflare contact Worker candidate
+
+The site still submits JSON to its existing same-origin `/api/contact`. The Vercel
+handler and its rollback path are unchanged. The separate Worker in
+`worker/contact.mjs` uses Cloudflare's structured `send_email` binding, restricts
+its recipient at the binding and application levels, never sends to the visitor,
+and records no form content in logs.
+
+- Run `npm test` and `npm run build`.
+- Run `wrangler deploy --dry-run --config wrangler.contact.example.jsonc`
+  to bundle without deploying. The example does not attach any route or enable
+  a public preview. Never add a catch-all route for this site.
+- Before a separately approved cutover, verify Email Service sending readiness.
+  The public `david@davidreich.me` alias forwards through Cloudflare, but the alias
+  itself is **not** a verified destination address. Use the existing verified
+  forwarding mailbox in the copied private config, matching it in
+  `send_email.destination_address` and `CONTACT_TO`. Confirm that mailbox is
+  the intended recipient before sending. The example value is a placeholder.
+- Stage on a disposable route only if authorized. Keep the live form in place
+  until an approved synthetic inquiry actually arrives in the intended inbox
+  and its sender and Reply-To are correct. A 200 or message ID alone is not a
+  delivery receipt.
+- For the approved cutover, attach only `davidreich.me/api/contact` in this
+  Cloudflare zone; the www site already redirects to apex. Confirm the exact form
+  URL, validate invalid-body/valid-receipt behavior, and leave all DNS and other
+  routes unchanged. Removing this one Worker route restores the Vercel handler.
+
+References: [Cloudflare email binding](https://developers.cloudflare.com/email-service/configuration/send-bindings/),
+[verified recipients](https://developers.cloudflare.com/email-service/configuration/destination-addresses/),
+[Worker routing](https://developers.cloudflare.com/workers/configuration/routing/routes/).
