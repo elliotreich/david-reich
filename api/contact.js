@@ -24,9 +24,11 @@ export default async function handler(req, res) {
   const email = String(body.email || '').trim().slice(0, 254);
   const note = String(body.note || '').trim().slice(0, 5000);
   const clip = (v, n) => String(v || '').replace(/[\r\n]+/g, ' ').trim().slice(0, n);
-  const name = clip(body.name, 120), org = clip(body.org, 160), phone = clip(body.phone, 40), kind = clip(body.kind, 80);
+  const name = clip(body.name, 120), org = clip(body.org, 160), phone = clip(body.phone, 40);
   if (!name) return res.status(400).json({ error: 'Please add your name.' });
   if (!EMAIL_RE.test(email)) return res.status(400).json({ error: 'Please enter a valid email.' });
+  const number = phone.replace(/\s*(?:ext\.?|x)\s*\d{1,6}$/i,'');
+  if (!/^\+?[\d().\s-]+$/.test(number) || !/^\d{7,15}$/.test(number.replace(/\D/g,''))) return res.status(400).json({error:'Please enter a valid phone number.'});
   if (note.length < 2) return res.status(400).json({ error: 'Please enter a message of at least two characters.' });
 
   const failure = () => res.status(502).json({ error: 'Could not send right now. Please email david@davidreich.me.' });
@@ -39,9 +41,9 @@ export default async function handler(req, res) {
       from: FROM,
       to: [TO],
       reply_to: email,
-      subject: `${kind || 'Website inquiry'}: ${name}${org ? ` (${org})` : ''}`,
-      text: `From: ${name} <${email}>\nCompany: ${org || '—'}\nPhone: ${phone || '—'}\nAbout: ${kind || '—'}\n\n${note}\n\n— Sent from the contact form on davidreich.me. Reply to this email to answer them directly.`,
-      html: `<p><strong>From:</strong> ${esc(name)} &lt;<a href="mailto:${esc(email)}">${esc(email)}</a>&gt;<br><strong>Company:</strong> ${esc(org || '—')}<br><strong>Phone:</strong> ${esc(phone || '—')}<br><strong>About:</strong> ${esc(kind || '—')}</p><p style="white-space:pre-wrap">${esc(note)}</p><hr><p style="color:#666;font-size:13px">Sent from the contact form on davidreich.me. Reply to this email to answer them directly.</p>`,
+      subject: `Website inquiry: ${name}${org ? ` (${org})` : ''}`,
+      text: `From: ${name} <${email}>\nCompany: ${org || '—'}\nPhone: ${phone || '—'}\n\n${note}\n\n— Sent from the contact form on davidreich.me. Reply to this email to answer them directly.`,
+      html: `<p><strong>From:</strong> ${esc(name)} &lt;<a href="mailto:${esc(email)}">${esc(email)}</a>&gt;<br><strong>Company:</strong> ${esc(org || '—')}<br><strong>Phone:</strong> ${esc(phone || '—')}</p><p style="white-space:pre-wrap">${esc(note)}</p><hr><p style="color:#666;font-size:13px">Sent from the contact form on davidreich.me. Reply to this email to answer them directly.</p>`,
     }),
   }).catch(() => null);
 

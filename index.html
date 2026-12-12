@@ -41,15 +41,15 @@
       --paper-alt: #ebe9df;
       --white: #fffef9;
       --ink: #1e2925;
-      --muted: #596660;
+      --muted: #374740;
       --line: #d5d8ce;
       --line-dark: #9da99f;
-      --copper: #b85d3a;
+      --copper: #8b3c20;
       --acid: #d9e77c;
       --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
       --sans: "DM Sans", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --max: 1220px;
+      --max: 100rem;
       --gutter: clamp(22px, 5vw, 76px);
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -151,11 +151,10 @@
     .contact-form { display: grid; gap: 18px; padding: clamp(20px,3.6vw,36px); background: var(--white); border: 1px solid var(--line); }
     .field-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
     .field label { display: block; margin-bottom: 6px; color: var(--ink); font: 500 11px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
-    .field input,.field select,.field textarea { width: 100%; min-height: 47px; padding: 11px 12px; border: 1px solid #aab4aa; border-radius: 0; color: var(--ink); background: #fff; font: 16px/1.45 var(--sans); }
+    .field input,.field textarea { width: 100%; min-height: 47px; padding: 11px 12px; border: 1px solid #617169; border-radius: 0; color: var(--ink); background: #fff; font: 16px/1.45 var(--sans); }
     .field textarea { min-height: 130px; resize: vertical; }
-    .field input::placeholder,.field textarea::placeholder { color: #68756d; opacity: 1; }
-    .field input:focus,.field select:focus,.field textarea:focus { outline: 2px solid var(--pine); outline-offset: 2px; border-color: var(--pine); }
-    .form-note { margin: -9px 0 0; color: var(--muted); font-size: 11px; }
+    .field input::placeholder,.field textarea::placeholder { color: #4f6057; opacity: 1; }
+    .field input:focus,.field textarea:focus { outline: 2px solid var(--pine); outline-offset: 2px; border-color: var(--pine); }
     .submit-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
     .button { min-height: 48px; padding: 13px 20px; border: 1px solid var(--pine); border-radius: 0; background: var(--pine); color: var(--white); font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
     .button:hover { background: var(--pine-deep); }
@@ -230,6 +229,41 @@
 
 
     }
+  /* Use relative sizes so browser font preferences and zoom apply throughout. */
+    :root { --body-size: clamp(1.125rem, 1rem + .32vw, 1.4375rem); --secondary: clamp(1rem, .92rem + .2vw, 1.1875rem); }
+    .brand { font-size:clamp(1.75rem,2vw,2.25rem) }
+    .brand small,.nav-links a,.project-number,.project-role,.project-location,.career-period,.career-place,.contact-link,.field label,.form-status,.footer-meta,.button,.hero-place,.eyebrow,.project-facts {
+      font: 500 var(--secondary)/1.5 var(--sans); text-transform:none; letter-spacing:normal;
+    }
+    .project-role,.field label,.nav-links a,.button,.career-period {font-weight: 650}
+    .nav-links a,.contact-link { display:inline-flex; align-items:center; min-height:44px }
+    .nav {min-height:5.25rem}
+    .project-role,.career-period {font-size:var(--body-size)}
+    .career-place,.footer-meta {color:#d9e5dd}
+    .career-detail,.project-description,.contact-copy p,.hero-lede,.field input,.field textarea,.button,.field label,.form-status {font-size:var(--body-size);line-height:1.58}
+    .career-detail {color:#f2f6f2;max-width:64ch}
+    .project-description {color:#243a31}
+    .career-role,.project h3 {font-size:clamp(1.875rem,2.4vw,2.625rem);line-height:1.14}
+    .career-item {grid-template-columns:minmax(0,1fr) minmax(9rem,.5fr) minmax(0,1.85fr);padding-block:2rem}
+    .career-period {font-variant-numeric:tabular-nums;white-space:nowrap}
+    .contact-copy a {overflow-wrap:anywhere}
+    .contact-copy p+p {margin-top:1em}
+    .field,.contact-form,.submit-row,.contact-grid>* { min-width:0 }
+    .field input,.field textarea {border-width:2px}
+    .contact-form {gap:1.35rem}
+    .field [aria-invalid=true] {border-color:#942b20}
+    .form-note { margin:0; font-size:var(--secondary); color:var(--muted) }
+    .form-status.error {font-weight:600}
+    .contact-form:has([aria-invalid=true]) .form-status {display:none}
+    .inline-error {color:#8c2118;font-size:var(--secondary);margin:.45rem 0 0}
+    .button {min-height:3.25rem}
+    .brand,.nav-links,.field label,.button {line-height:1.25}
+    .hero h1 {line-height:1.02}
+    html {scroll-padding-top:6.5rem}
+    @media(max-width:70rem){.brand small{display:none}.field-row{grid-template-columns:1fr}.career-item{grid-template-columns:1fr auto}.career-detail{grid-column:1/-1}.career-period{text-align:right}}
+    @media(max-width:55rem){.contact-grid,.hero-inner{grid-template-columns:1fr}.drawing{max-width:29rem}.nav{flex-wrap:wrap;gap:.25rem;padding-block:.6rem}.nav-links a:nth-child(2){display:inline-flex}.nav-links{gap:1rem}.site-header{position:static}html{scroll-padding-top:1rem}.project{grid-template-columns:1fr;gap:1rem}.project-description{grid-column:1}.project-number{display:none}.project h3{overflow-wrap:anywhere}.hero h1{font-size:clamp(3rem,12vw,5rem)}}
+    @media(max-width:40rem){.nav{flex-direction:column;align-items:flex-start}.nav-links{width:100%;justify-content:space-between;gap:.5rem;flex-wrap:wrap}.career-item{grid-template-columns:1fr;gap:.6rem}.career-period{text-align:left;white-space:normal;padding:0}.career-place{display:inline;margin-left:.8rem}.contact-form{padding:1rem}.field-row{gap:1.35rem}.nav-links a:last-child{padding:8px}.hero-inner{padding-block:2.5rem}.contact-copy h2,.section-head h2{font-size:2.6rem}.footer-meta{overflow-wrap:anywhere}}
+    @media(max-height:32rem){.site-header{position:static}}
   </style>
 </head>
 <body>
@@ -353,17 +387,15 @@
           <p>I’m always glad to hear from former colleagues. If you have a project question, tell me a little about the building and the decision you’re facing.</p><p><a href="mailto:david@davidreich.me">david@davidreich.me</a></p>
           <a class="contact-link" href="https://www.linkedin.com/in/david-m-reich" target="_blank" rel="noopener noreferrer"><span>View LinkedIn profile</span><span aria-hidden="true">↗</span></a>
         </div>
-        <form class="contact-form" id="contact-form" novalidate>
+        <form class="contact-form" id="contact-form" method="post" action="/api/contact" novalidate>
+          <p class="form-note">All fields are required except company.</p>
           <div class="field-row">
-            <div class="field"><label for="name">Name</label><input class="input" id="name" name="name" autocomplete="name" required></div>
-            <div class="field"><label for="org">Company <span>(optional)</span></label><input class="input" id="org" name="org" autocomplete="organization"></div>
+            <div class="field"><label for="name">Name</label><input class="input" id="name" name="name" autocomplete="name" maxlength="120" required></div>
+            <div class="field"><label for="org">Company <span>(optional)</span></label><input class="input" id="org" name="org" autocomplete="organization" maxlength="160"></div>
           </div>
-          <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required aria-describedby="email-hint"><p class="form-note" id="email-hint">Used only to reply.</p></div>
-          <div class="field-row">
-            <div class="field"><label for="phone">Phone <span>(optional)</span></label><input class="input" id="phone" name="phone" type="tel" autocomplete="tel"></div>
-            <div class="field"><label for="kind">Topic</label><select class="input" id="kind" name="kind"><option>General correspondence</option><option>Project question</option><option>Something else</option></select></div>
-          </div>
-          <div class="field"><label for="note">Message</label><textarea class="input" id="note" name="note" rows="4" placeholder="Your message" required></textarea></div>
+          <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+          <div class="field"><label for="phone">Phone</label><input class="input" id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="40"></div>
+          <div class="field"><label for="note">Message</label><textarea class="input" id="note" name="note" rows="5" maxlength="5000" required></textarea></div>
           <div class="honeypot" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
           <div class="submit-row"><button class="button" type="submit">Send message <span aria-hidden="true">↗</span></button><p class="form-status" id="form-status" role="status" aria-live="polite"></p></div>
         </form>
@@ -390,11 +422,29 @@
         const email = fields('email');
         const note = fields('note').value.trim();
 
-        if (!name) { status.textContent = 'Please add your name.'; status.classList.add('error'); fields('name').focus(); return; }
-        if (!email.value.trim() || !email.checkValidity()) { status.textContent = 'Please enter a valid email.'; status.classList.add('error'); email.focus(); return; }
-        if (note.length < 2) { status.textContent = 'Please enter at least two characters.'; status.classList.add('error'); fields('note').focus(); return; }
-
-
+        const phone = fields('phone');
+        const invalid = (field, message) => {
+          status.textContent = message;
+          status.classList.add('error');
+          field.setAttribute('aria-invalid','true');
+          const hint = document.createElement('p');
+          hint.className='inline-error';
+          hint.id='field-error';
+          hint.textContent=message;
+          field.after(hint);
+          field.setAttribute('aria-describedby',hint.id);
+          field.focus();
+        };
+        form.querySelector('.inline-error')?.remove();
+        form.querySelectorAll('[aria-invalid]').forEach(field => {
+          field.removeAttribute('aria-invalid');
+          field.removeAttribute('aria-describedby');
+        });
+        if (!name) return invalid(fields('name'), 'Please enter your name.');
+        if (!email.value.trim() || !email.checkValidity() || !email.value.trim().split('@').pop().includes('.')) return invalid(email, 'Please enter a valid email address.');
+        const number = phone.value.trim().replace(/\s*(?:ext\.?|x)\s*\d{1,6}$/i,'');
+        if (!/^\+?[\d().\s-]+$/.test(number) || !/^\d{7,15}$/.test(number.replace(/\D/g,''))) return invalid(phone, 'Enter a phone number with 7 to 15 digits, including the area code.');
+        if (note.length < 2) return invalid(fields('note'), 'Please enter a message of at least two characters.');
         button.disabled = true;
         status.textContent = 'Sending…';
         try {
@@ -407,7 +457,6 @@
               note,
               org: fields('org').value.trim(),
               phone: fields('phone').value.trim(),
-              kind: fields('kind').value,
               website: fields('website').value
             })
           });
