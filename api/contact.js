@@ -27,10 +27,13 @@ export default async function handler(req, res) {
   const name = clip(body.name, 120), org = clip(body.org, 160), phone = clip(body.phone, 40), kind = clip(body.kind, 80);
   if (!name) return res.status(400).json({ error: 'Please add your name.' });
   if (!EMAIL_RE.test(email)) return res.status(400).json({ error: 'Please enter a valid email.' });
-  if (note.length < 2) return res.status(400).json({ error: 'Add a few lines about the project.' });
+  if (note.length < 2) return res.status(400).json({ error: 'Please enter a message of at least two characters.' });
 
+  const failure = () => res.status(502).json({ error: 'Could not send right now. Please email david@davidreich.me.' });
+  if (!process.env.RESEND_API_KEY) return failure();
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
+    signal: AbortSignal.timeout(8000),
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: FROM,
@@ -40,11 +43,11 @@ export default async function handler(req, res) {
       text: `From: ${name} <${email}>\nCompany: ${org || '—'}\nPhone: ${phone || '—'}\nAbout: ${kind || '—'}\n\n${note}\n\n— Sent from the contact form on davidreich.me. Reply to this email to answer them directly.`,
       html: `<p><strong>From:</strong> ${esc(name)} &lt;<a href="mailto:${esc(email)}">${esc(email)}</a>&gt;<br><strong>Company:</strong> ${esc(org || '—')}<br><strong>Phone:</strong> ${esc(phone || '—')}<br><strong>About:</strong> ${esc(kind || '—')}</p><p style="white-space:pre-wrap">${esc(note)}</p><hr><p style="color:#666;font-size:13px">Sent from the contact form on davidreich.me. Reply to this email to answer them directly.</p>`,
     }),
-  });
+  }).catch(() => null);
 
-  if (!r.ok) {
-    console.error('resend error', r.status, await r.text().catch(() => ''));
-    return res.status(502).json({ error: 'Could not send right now. Please email david@davidreich.me.' });
+  if (!r?.ok) {
+    console.error('Contact delivery failed', r?.status || 'network');
+    return failure();
   }
   return res.status(200).json({ ok: true });
 }

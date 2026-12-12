@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "David Reich — Construction & Development Advisory. Built from Blueprint direction.",
+  "description": "David M. Reich – construction and real estate portfolio",
   "scripts": {
-    "build": "echo 'static site — no build'",
-    "dev": "npx serve ."
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && npx serve public"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }
