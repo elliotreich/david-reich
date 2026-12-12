@@ -185,7 +185,6 @@ textarea.input{ resize:vertical; min-height:120px }
     <div class="hero-body">
       <p class="lede">I lead complex projects to completion for owners and developers, from initial planning through closeout, and stay accountable until the work is done.</p>
       <p>Forty years on every side of the business: developer, contractor, owner, operator. I led Gramercy Place, a $200M, 259-unit Manhattan high-rise, for the owner, and since 2024 I have taken three South Florida luxury projects through closeout.</p>
-      <p>Seeking a senior leadership role with a South Florida owner, developer, or builder.</p>
       <p class="roles">Director of Construction · Director of Project Management · Owner’s Representative · Senior Construction Manager · Project Executive</p>
       <div class="cta"><a class="btn" href="#experience">View experience and projects</a><a class="btn-ghost" href="#engage">Get in touch</a></div>
     </div>
@@ -254,9 +253,7 @@ textarea.input{ resize:vertical; min-height:120px }
     <div class="engage">
       <div class="engage-intro">
         <div class="section-head" style="margin-bottom:16px"><h2 id="engage-h">Get in touch</h2></div>
-        <p>Hiring for a senior construction or development role? I'd welcome the conversation.</p>
-        <p>I am also available for select owner’s-representation and closeout assignments, including condominium capital improvement and restoration programs.</p>
-        <p>Straightforward communication, practical experience, and honest assessments. If I'm the right person for the job, I'll tell you. If I'm not, I'll tell you that, too.</p>
+        <p>For professional correspondence, please use the form below. I’m not seeking a new role or accepting recruiting inquiries.</p>
       </div>
       <form class="form" id="contact" novalidate>
         <div class="field-row">
@@ -282,16 +279,15 @@ textarea.input{ resize:vertical; min-height:120px }
           <div class="field">
             <label for="kind">What is this about?</label>
             <select class="input" id="kind" name="kind">
-              <option>A senior role</option>
-              <option>An owner’s-rep engagement</option>
-              <option>Closeout or a project in trouble</option>
+              <option>General correspondence</option>
+              <option>Past projects</option>
               <option>Something else</option>
             </select>
           </div>
         </div>
         <div class="field">
-          <label for="note">The role or project</label>
-          <textarea class="input" id="note" name="note" rows="4" placeholder="The role, or the project: location, stage, what’s stuck, and how soon." required></textarea>
+          <label for="note">Message</label>
+          <textarea class="input" id="note" name="note" rows="4" placeholder="Your message for David." required></textarea>
         </div>
         <div aria-hidden="true" style="position:absolute; left:-9999px"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <button type="submit" class="btn">Send inquiry</button>
@@ -325,7 +321,7 @@ form.addEventListener('submit', async (e) => {
   const name = form.name.value.trim();
   if (!name) { status.textContent = 'Please add your name.'; status.classList.add('err'); form.name.focus(); return; }
   if (!form.email.checkValidity() || !email) { status.textContent = 'Please enter a valid email.'; status.classList.add('err'); form.email.focus(); return; }
-  if (!note) { status.textContent = 'Add a few lines about the role or project.'; status.classList.add('err'); form.note.focus(); return; }
+  if (!note) { status.textContent = 'Please enter a message.'; status.classList.add('err'); form.note.focus(); return; }
   if (!CONTACT_ENDPOINT) { status.textContent = 'Thanks. The inquiry form is being connected; please check back shortly.'; return; }
   try {
     btn.disabled = true; status.textContent = 'Sending…';
