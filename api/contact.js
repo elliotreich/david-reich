@@ -1,9 +1,9 @@
-// Contact form → email to David via Resend.
-// Env: RESEND_API_KEY (send-only key scoped to davidreich.me). Optional: CONTACT_TO.
+// Contact form → email to David via Cloudflare Email Sending.
+// Env: CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_EMAIL_API_TOKEN. Optional: CONTACT_TO.
 // Never emails the visitor (prevents the form being used as a spam relay).
 
 const TO = process.env.CONTACT_TO || 'david@davidreich.me';
-const FROM = 'davidreich.me website <website@davidreich.me>';
+const FROM = { address: 'website@davidreich.me', name: 'davidreich.me website' };
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i;
 
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -32,14 +32,15 @@ export default async function handler(req, res) {
   if (note.length < 2) return res.status(400).json({ error: 'Please enter a message of at least two characters.' });
 
   const failure = () => res.status(502).json({ error: 'Could not send right now. Please email david@davidreich.me.' });
-  if (!process.env.RESEND_API_KEY) return failure();
-  const r = await fetch('https://api.resend.com/emails', {
+  const { CLOUDFLARE_ACCOUNT_ID: acct, CLOUDFLARE_EMAIL_API_TOKEN: token } = process.env;
+  if (!acct || !token) return failure();
+  const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${acct}/email/sending/send`, {
     method: 'POST',
     signal: AbortSignal.timeout(8000),
-    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: FROM,
-      to: [TO],
+      to: TO,
       reply_to: email,
       subject: `Website inquiry: ${name}${org ? ` (${org})` : ''}`,
       text: `From: ${name} <${email}>\nCompany: ${org || '—'}\nPhone: ${phone || '—'}\n\n${note}\n\n— Sent from the contact form on davidreich.me. Reply to this email to answer them directly.`,
